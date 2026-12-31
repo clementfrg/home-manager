@@ -17,6 +17,8 @@
           ls = "eza --color=always --long --git --no-filesize --icons=always --no-time --no-user --no-permissions";
           cd = "z";
           s = "web_search duckduckgo";
+          vpn-up = "sudo swanctl --initiate --child banquise";
+          vpn-down = "sudo swanctl --terminate --ike banquise";
         };
         oh-my-zsh = {
           enable = true;
