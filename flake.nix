@@ -41,21 +41,15 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [ "x86_64-linux" ];
 
-      flake.homeConfigurations."clement" = inputs.home-manager.lib.homeManagerConfiguration {
-        pkgs = import inputs.nixpkgs {
-          system = "x86_64-linux";
-          config.allowUnfree = true;
-        };
-
-        extraSpecialArgs = {
-          inherit (inputs) claude-code claude-desktop;
-        };
-
-        modules = [
-          ./home.nix
-          inputs.zen-browser.homeModules.default
-          inputs.nixvim.homeModules.nixvim
-        ];
-      };
+      imports = [
+        flake-parts.flakeModules.modules
+        ./modules/base.nix
+        ./modules/home-configuration.nix
+        ./modules/nixvim.nix
+        ./modules/packages.nix
+        ./modules/shell-tools.nix
+        ./modules/zen.nix
+        ./modules/zsh.nix
+      ];
     };
 }
