@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  claude-code,
   claude-desktop,
   ...
 }:
@@ -38,16 +39,12 @@
       # # "Hello, world!" when run.
       # pkgs.hello
       zsh
-      notion-app-enhanced
       obsidian
-      bitwarden-desktop
       transmission_4-gtk
       pavucontrol
       prismlauncher
       appimage-run
       ripgrep
-      gns3-gui
-      gns3-server
       valgrind
       alacritty
       networkmanagerapplet
@@ -61,16 +58,12 @@
       eza
       blueman
       spotify
-      autorandr
-      arandr
       btop
       tree
       dash
       man-pages
       chromium
       python3
-      python3Packages.jupyter
-      python3Packages.ipykernel
       steam
       kubernetes-helm-wrapped
       thunderbird
@@ -79,26 +72,18 @@
       pkg-config
       evince
       ltrace
-      ubridge
-      dynamips
-      electron_39
       dunst
       graphviz
-      piper-tts
       autoconf
       automake
       libtool
       autoconf-archive
-      pkg-config
       jellyfin-media-player
       inetutils
-      vesktop
-      jetbrains.idea
       lombok
       playerctl
       nwg-displays
       eww
-      flameshot
       grim
       satty
       jdk21
@@ -106,7 +91,15 @@
       cmake
       bear
       #clang-tools
-      claude-desktop.packages.${pkgs.system}.claude-desktop-fhs
+      claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
+      claude-code.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
+      element-desktop
+      gopls
+      nodejs
+      pipx
+      rust-analyzer
+      typescript
+      typescript-language-server
       # # It is sometimes useful to fine-tune packages, for example, by applying
       # # overrides. You can do that directly here, just don't forget the
       # # parentheses. Maybe you want to install Nerd Fonts with a limited number of
@@ -141,7 +134,7 @@
     enable = true;
     autosuggestion.enable = true;
     enableCompletion = true;
-    dotDir = ".config/zsh";
+    dotDir = "${config.xdg.configHome}/zsh";
 
     shellAliases = {
       hms = "home-manager switch";
@@ -197,7 +190,7 @@
         };
       }
     ];
-    initExtra = ''
+    initContent = ''
       ;
               [[ ! -f ~/.config/home-manager/.p10k.zsh ]] || source ~/.config/home-manager/.p10k.zsh
     '';
@@ -221,6 +214,7 @@
   programs.nixvim = {
     enable = true;
     defaultEditor = true;
+    nixpkgs.useGlobalPackages = true;
     viAlias = true;
     vimAlias = true;
 
@@ -316,6 +310,8 @@
   #
   #  /etc/profiles/per-user/clement/etc/profile.d/hm-session-vars.sh
   #
+  home.sessionPath = [ "$HOME/.local/bin" ];
+
   home.sessionVariables = {
     PKG_CONFIG_PATH = "${config.home.profileDirectory}/lib/pkgconfig";
   };
